@@ -1,0 +1,25 @@
+--- a/smali_classes2/com/mycarlauncher/pro/Radio.smali
++++ b/smali_classes2/com/mycarlauncher/pro/Radio.smali
+@@ -1803,20 +1803,16 @@
+     move-result-object v2
+     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+     move-result v2
+-    if-nez v2, :manual_unavailable
++    if-nez v2, :cond_0
+ 
+     invoke-virtual {v1, v0}, Landroid/content/pm/PackageManager;->getLaunchIntentForPackage(Ljava/lang/String;)Landroid/content/Intent;
+ 
+     move-result-object v2
+ 
+-    if-eqz v2, :manual_unavailable
++    if-eqz v2, :cond_0
+ 
+     return-object v0
+ 
+-    :manual_unavailable
+-    const-string v0, ""
+-    return-object v0
+-
+     .line 180
+     :cond_0
+     sget-object v2, Lcom/mycarlauncher/pro/Radio;->KNOWN_CAR_RADIO_PKGS:[Ljava/lang/String;

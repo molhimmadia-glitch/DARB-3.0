@@ -1,0 +1,225 @@
+diff -ruN -x build -x apktool.yml Darb_source_112_features/smali/com/mycarlauncher/pro/AudioArt.smali Darb_source_112_features/smali/com/mycarlauncher/pro/AudioArt.smali
+--- Darb_source_112_features/smali/com/mycarlauncher/pro/AudioArt.smali	2026-11-28 14:54:37.000000000 +0300
++++ Darb_source_112_features/smali/com/mycarlauncher/pro/AudioArt.smali	2026-11-29 14:40:23.493429110 +0300
+@@ -477,7 +477,7 @@
+ 
+     const-string v7, "audio_visual_motion"
+ 
+-    invoke-interface {v3, v7, v5}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {v3, v7, v5}, Lcom/mycarlauncher/pro/DarbLite;->motion(Landroid/content/SharedPreferences;Ljava/lang/String;Z)Z
+ 
+     move-result v3
+ 
+diff -ruN -x build -x apktool.yml Darb_source_112_features/smali/com/mycarlauncher/pro/AudioCenter$Session.smali Darb_source_112_features/smali/com/mycarlauncher/pro/AudioCenter$Session.smali
+--- Darb_source_112_features/smali/com/mycarlauncher/pro/AudioCenter$Session.smali	2026-11-28 14:54:37.000000000 +0300
++++ Darb_source_112_features/smali/com/mycarlauncher/pro/AudioCenter$Session.smali	2026-11-29 14:40:23.489429070 +0300
+@@ -1744,7 +1744,7 @@
+ 
+     const-string v2, "audio_visual_motion"
+ 
+-    invoke-interface {v1, v2, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {v1, v2, v3}, Lcom/mycarlauncher/pro/DarbLite;->motion(Landroid/content/SharedPreferences;Ljava/lang/String;Z)Z
+ 
+     move-result v1
+ 
+diff -ruN -x build -x apktool.yml Darb_source_112_features/smali/com/mycarlauncher/pro/SmoothFrames$Frame.smali Darb_source_112_features/smali/com/mycarlauncher/pro/SmoothFrames$Frame.smali
+--- Darb_source_112_features/smali/com/mycarlauncher/pro/SmoothFrames$Frame.smali	2026-11-28 14:54:37.000000000 +0300
++++ Darb_source_112_features/smali/com/mycarlauncher/pro/SmoothFrames$Frame.smali	2026-11-29 14:40:23.493429110 +0300
+@@ -251,7 +251,7 @@
+ 
+     const-string v4, "audio_visual_motion"
+ 
+-    invoke-interface {p1, v4, v6}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {p1, v4, v6}, Lcom/mycarlauncher/pro/DarbLite;->motion(Landroid/content/SharedPreferences;Ljava/lang/String;Z)Z
+ 
+     move-result p1
+ 
+diff -ruN -x build -x apktool.yml Darb_source_112_features/smali/com/mycarlauncher/pro/ThemePlayer.smali Darb_source_112_features/smali/com/mycarlauncher/pro/ThemePlayer.smali
+--- Darb_source_112_features/smali/com/mycarlauncher/pro/ThemePlayer.smali	2026-11-28 14:54:37.000000000 +0300
++++ Darb_source_112_features/smali/com/mycarlauncher/pro/ThemePlayer.smali	2026-11-29 14:40:30.633500540 +0300
+@@ -1417,7 +1417,7 @@
+ 
+     const/4 v5, 0x1
+ 
+-    invoke-interface {v3, v4, v5}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {v3, v4, v5}, Lcom/mycarlauncher/pro/DarbLite;->motion(Landroid/content/SharedPreferences;Ljava/lang/String;Z)Z
+ 
+     move-result v3
+ 
+diff -ruN -x build -x apktool.yml Darb_source_112_features/smali/com/mycarlauncher/pro/UnifiedSettings.smali Darb_source_112_features/smali/com/mycarlauncher/pro/UnifiedSettings.smali
+--- Darb_source_112_features/smali/com/mycarlauncher/pro/UnifiedSettings.smali	2026-11-28 14:54:37.000000000 +0300
++++ Darb_source_112_features/smali/com/mycarlauncher/pro/UnifiedSettings.smali	2026-11-29 14:40:23.493429110 +0300
+@@ -1493,6 +1493,8 @@
+ 
+     invoke-static/range {p0 .. p1}, Lcom/mycarlauncher/pro/CarFm;->add(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
+ 
++    invoke-static/range {p0 .. p1}, Lcom/mycarlauncher/pro/DarbLite;->add(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
++
+     invoke-static/range {p0 .. p1}, Lcom/mycarlauncher/pro/SettingsLanding;->addConnectionRows(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
+ 
+     return-void
+diff -ruN -x build -x apktool.yml Darb_source_112_features/smali_classes2/com/mycarlauncher/pro/DashView.smali Darb_source_112_features/smali_classes2/com/mycarlauncher/pro/DashView.smali
+--- Darb_source_112_features/smali_classes2/com/mycarlauncher/pro/DashView.smali	2026-11-28 14:54:38.000000000 +0300
++++ Darb_source_112_features/smali_classes2/com/mycarlauncher/pro/DashView.smali	2026-11-29 14:40:23.497429150 +0300
+@@ -5659,6 +5659,16 @@
+ 
+     move-result-object v0
+ 
++    invoke-static {v0}, Lcom/mycarlauncher/pro/DarbLite;->on(Landroid/content/Context;)Z
++
++    move-result v1
++
++    if-eqz v1, :darb_lite_ok
++
++    return-void
++
++    :darb_lite_ok
++
+     invoke-static {v0}, Lcom/mycarlauncher/pro/FocusSettings;->showBrand(Landroid/content/Context;)Z
+ 
+     move-result v0
+diff -ruN -x build -x apktool.yml Darb_source_112_features/smali_classes2/com/mycarlauncher/pro/Radio.smali Darb_source_112_features/smali_classes2/com/mycarlauncher/pro/Radio.smali
+--- Darb_source_112_features/smali_classes2/com/mycarlauncher/pro/Radio.smali	2026-11-29 13:10:31.000000000 +0300
++++ Darb_source_112_features/smali_classes2/com/mycarlauncher/pro/Radio.smali	2026-11-29 14:00:38.214156127 +0300
+@@ -1803,20 +1803,16 @@
+     move-result-object v2
+     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+     move-result v2
+-    if-nez v2, :manual_unavailable
++    if-nez v2, :cond_0
+ 
+     invoke-virtual {v1, v0}, Landroid/content/pm/PackageManager;->getLaunchIntentForPackage(Ljava/lang/String;)Landroid/content/Intent;
+ 
+     move-result-object v2
+ 
+-    if-eqz v2, :manual_unavailable
++    if-eqz v2, :cond_0
+ 
+     return-object v0
+ 
+-    :manual_unavailable
+-    const-string v0, ""
+-    return-object v0
+-
+     .line 180
+     :cond_0
+     sget-object v2, Lcom/mycarlauncher/pro/Radio;->KNOWN_CAR_RADIO_PKGS:[Ljava/lang/String;
+diff -ruN -x build -x apktool.yml Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/DarbLite.smali Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/DarbLite.smali
+--- Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/DarbLite.smali	1970-01-01 04:00:00.000000000 +0400
++++ Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/DarbLite.smali	2026-11-29 14:40:23.489429070 +0300
+@@ -0,0 +1,74 @@
++.class public final Lcom/mycarlauncher/pro/DarbLite;
++.super Ljava/lang/Object;
++.source "DarbLite.java"
++
++.method public static add(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
++    .locals 7
++
++    const-string v1, "\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u062e\u0641\u064a\u0641 (\u064a\u0642\u0644\u0644 \u0627\u0644\u062d\u0631\u0643\u0629 \u0648\u0627\u0644\u0632\u062e\u0631\u0641\u0629)"
++
++    const-string v2, "Lite mode (less motion and decoration)"
++
++    invoke-static {p0, v1, v2}, Lcom/mycarlauncher/pro/CarUi;->tr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v3
++
++    const-string v5, "darb_lite_mode"
++
++    const/4 v6, 0x0
++
++    const-string v2, "darb_lite_mode_row"
++
++    const-string v4, "music"
++
++    move-object v0, p0
++
++    move-object v1, p1
++
++    invoke-static/range {v0 .. v6}, Lcom/mycarlauncher/pro/UnifiedSettings;->toggle(Landroid/app/Activity;Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
++
++    return-void
++.end method
++
++.method public static motion(Landroid/content/SharedPreferences;Ljava/lang/String;Z)Z
++    .locals 2
++
++    const-string v0, "darb_lite_mode"
++
++    const/4 v1, 0x0
++
++    invoke-interface {p0, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_0
++
++    return v1
++
++    :cond_0
++    invoke-interface {p0, p1, p2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
++
++    move-result v0
++
++    return v0
++.end method
++
++.method public static on(Landroid/content/Context;)Z
++    .locals 2
++
++    const-string v0, "mycar_pro"
++
++    const/4 v1, 0x0
++
++    invoke-virtual {p0, v0, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
++
++    move-result-object v0
++
++    const-string p0, "darb_lite_mode"
++
++    invoke-interface {v0, p0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
++
++    move-result p0
++
++    return p0
++.end method
+diff -ruN -x build -x apktool.yml Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/PlayerDesignSettings.smali Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/PlayerDesignSettings.smali
+--- Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/PlayerDesignSettings.smali	2026-11-28 14:54:40.000000000 +0300
++++ Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/PlayerDesignSettings.smali	2026-11-29 14:39:00.868600964 +0300
+@@ -240,6 +240,12 @@
+ 
+     move-result-object v5
+ 
++    new-instance v7, Lcom/mycarlauncher/pro/ServiceSettingsUi$$ExternalSyntheticLambda0;
++
++    invoke-direct {v7, v13}, Lcom/mycarlauncher/pro/ServiceSettingsUi$$ExternalSyntheticLambda0;-><init>(Ljava/lang/Runnable;)V
++
++    invoke-virtual {v12, v7}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++
+     .line 16
+     new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+ 
+diff -ruN -x build -x apktool.yml Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/PlayerDesigns$Frame.smali Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/PlayerDesigns$Frame.smali
+--- Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/PlayerDesigns$Frame.smali	2026-11-28 14:54:40.000000000 +0300
++++ Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/PlayerDesigns$Frame.smali	2026-11-29 14:40:23.493429110 +0300
+@@ -1041,7 +1041,7 @@
+ 
+     const-string v3, "audio_visual_motion"
+ 
+-    invoke-interface {v2, v3, v15}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {v2, v3, v15}, Lcom/mycarlauncher/pro/DarbLite;->motion(Landroid/content/SharedPreferences;Ljava/lang/String;Z)Z
+ 
+     move-result v2
+ 
+--- /tmp/inc/Darb_source_112_features/apktool.yml	2026-11-28 14:54:42.000000000 +0300
++++ Darb_source_112_features/apktool.yml	2026-11-29 14:40:36.097555084 +0300
+@@ -12,8 +12,8 @@
+   forcedPackageId: 127
+   renameManifestPackage: null
+ versionInfo:
+-  versionCode: 112
+-  versionName: 2.4.24-darb.21-checkpoint7
++  versionCode: 113
++  versionName: 2.4.24-darb.22-lite1-pickerfix
+ resourcesAreCompressed: false
+ sharedLibrary: false
+ sparseResources: false

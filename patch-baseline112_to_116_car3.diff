@@ -1,0 +1,1416 @@
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali/com/mycarlauncher/pro/AudioArt.smali src116/smali/com/mycarlauncher/pro/AudioArt.smali
+--- /tmp/inc/Darb_source_112_features/smali/com/mycarlauncher/pro/AudioArt.smali	2026-11-28 14:54:37.000000000 +0300
++++ src116/smali/com/mycarlauncher/pro/AudioArt.smali	2026-11-29 17:12:01.838160982 +0300
+@@ -477,7 +477,7 @@
+ 
+     const-string v7, "audio_visual_motion"
+ 
+-    invoke-interface {v3, v7, v5}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {v3, v7, v5}, Lcom/mycarlauncher/pro/DarbLite;->motion(Landroid/content/SharedPreferences;Ljava/lang/String;Z)Z
+ 
+     move-result v3
+ 
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali/com/mycarlauncher/pro/AudioCenter$Session.smali src116/smali/com/mycarlauncher/pro/AudioCenter$Session.smali
+--- /tmp/inc/Darb_source_112_features/smali/com/mycarlauncher/pro/AudioCenter$Session.smali	2026-11-28 14:54:37.000000000 +0300
++++ src116/smali/com/mycarlauncher/pro/AudioCenter$Session.smali	2026-11-29 17:12:01.830160901 +0300
+@@ -1744,7 +1744,7 @@
+ 
+     const-string v2, "audio_visual_motion"
+ 
+-    invoke-interface {v1, v2, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {v1, v2, v3}, Lcom/mycarlauncher/pro/DarbLite;->motion(Landroid/content/SharedPreferences;Ljava/lang/String;Z)Z
+ 
+     move-result v1
+ 
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali/com/mycarlauncher/pro/SmoothFrames$Frame.smali src116/smali/com/mycarlauncher/pro/SmoothFrames$Frame.smali
+--- /tmp/inc/Darb_source_112_features/smali/com/mycarlauncher/pro/SmoothFrames$Frame.smali	2026-11-28 14:54:37.000000000 +0300
++++ src116/smali/com/mycarlauncher/pro/SmoothFrames$Frame.smali	2026-11-29 17:12:01.834160942 +0300
+@@ -251,7 +251,7 @@
+ 
+     const-string v4, "audio_visual_motion"
+ 
+-    invoke-interface {p1, v4, v6}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {p1, v4, v6}, Lcom/mycarlauncher/pro/DarbLite;->motion(Landroid/content/SharedPreferences;Ljava/lang/String;Z)Z
+ 
+     move-result p1
+ 
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali/com/mycarlauncher/pro/ThemePlayer.smali src116/smali/com/mycarlauncher/pro/ThemePlayer.smali
+--- /tmp/inc/Darb_source_112_features/smali/com/mycarlauncher/pro/ThemePlayer.smali	2026-11-28 14:54:37.000000000 +0300
++++ src116/smali/com/mycarlauncher/pro/ThemePlayer.smali	2026-11-29 17:12:01.838160982 +0300
+@@ -1417,7 +1417,7 @@
+ 
+     const/4 v5, 0x1
+ 
+-    invoke-interface {v3, v4, v5}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {v3, v4, v5}, Lcom/mycarlauncher/pro/DarbLite;->motion(Landroid/content/SharedPreferences;Ljava/lang/String;Z)Z
+ 
+     move-result v3
+ 
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali/com/mycarlauncher/pro/UnifiedSettings.smali src116/smali/com/mycarlauncher/pro/UnifiedSettings.smali
+--- /tmp/inc/Darb_source_112_features/smali/com/mycarlauncher/pro/UnifiedSettings.smali	2026-11-28 14:54:37.000000000 +0300
++++ src116/smali/com/mycarlauncher/pro/UnifiedSettings.smali	2026-11-29 17:12:01.834160942 +0300
+@@ -1493,6 +1493,8 @@
+ 
+     invoke-static/range {p0 .. p1}, Lcom/mycarlauncher/pro/CarFm;->add(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
+ 
++    invoke-static/range {p0 .. p1}, Lcom/mycarlauncher/pro/DarbLite;->add(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
++
+     invoke-static/range {p0 .. p1}, Lcom/mycarlauncher/pro/SettingsLanding;->addConnectionRows(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
+ 
+     return-void
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes11/com/mycarlauncher/pro/DarbMaintDates$Click.smali src116/smali_classes11/com/mycarlauncher/pro/DarbMaintDates$Click.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes11/com/mycarlauncher/pro/DarbMaintDates$Click.smali	1970-01-01 04:00:00.000000000 +0400
++++ src116/smali_classes11/com/mycarlauncher/pro/DarbMaintDates$Click.smali	2026-11-29 17:14:16.011500632 +0300
+@@ -0,0 +1,21 @@
++.class final Lcom/mycarlauncher/pro/DarbMaintDates$Click;
++.super Ljava/lang/Object;
++.source "DarbMaintDates.java"
++
++.implements Landroid/view/View$OnClickListener;
++
++.field final r:Ljava/lang/Runnable;
++
++.method constructor <init>(Ljava/lang/Runnable;)V
++    .locals 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++    iput-object p1, p0, Lcom/mycarlauncher/pro/DarbMaintDates$Click;->r:Ljava/lang/Runnable;
++    return-void
++.end method
++
++.method public onClick(Landroid/view/View;)V
++    .locals 1
++    iget-object v0, p0, Lcom/mycarlauncher/pro/DarbMaintDates$Click;->r:Ljava/lang/Runnable;
++    invoke-interface {v0}, Ljava/lang/Runnable;->run()V
++    return-void
++.end method
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes11/com/mycarlauncher/pro/DarbMaintDates.smali src116/smali_classes11/com/mycarlauncher/pro/DarbMaintDates.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes11/com/mycarlauncher/pro/DarbMaintDates.smali	1970-01-01 04:00:00.000000000 +0400
++++ src116/smali_classes11/com/mycarlauncher/pro/DarbMaintDates.smali	2026-11-29 17:14:16.011500632 +0300
+@@ -0,0 +1,89 @@
++.class public final Lcom/mycarlauncher/pro/DarbMaintDates;
++.super Ljava/lang/Object;
++.source "DarbMaintDates.java"
++
++.method static sp(Landroid/content/Context;)Landroid/content/SharedPreferences;
++    .locals 2
++    const-string v0, "darb_maintenance_dates"
++    const/4 v1, 0x0
++    invoke-virtual {p0, v0, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
++    move-result-object v0
++    return-object v0
++.end method
++
++.method public static stamp(Landroid/content/Context;)V
++    .locals 4
++    invoke-static {p0}, Lcom/mycarlauncher/pro/DarbMaintDates;->sp(Landroid/content/Context;)Landroid/content/SharedPreferences;
++    move-result-object v0
++    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
++    move-result-object v0
++    const-string v1, "last_service_ms"
++    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
++    move-result-wide v2
++    invoke-interface {v0, v1, v2, v3}, Landroid/content/SharedPreferences$Editor;->putLong(Ljava/lang/String;J)Landroid/content/SharedPreferences$Editor;
++    move-result-object v0
++    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
++    return-void
++.end method
++
++.method static line(Landroid/app/Activity;)Ljava/lang/String;
++    .locals 8
++    invoke-static {p0}, Lcom/mycarlauncher/pro/DarbMaintDates;->sp(Landroid/content/Context;)Landroid/content/SharedPreferences;
++    move-result-object v0
++    const-string v1, "last_service_ms"
++    const-wide/16 v2, 0x0
++    invoke-interface {v0, v1, v2, v3}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
++    move-result-wide v4
++    cmp-long v0, v4, v2
++    if-gtz v0, :cond_0
++    const-string v0, "\u0644\u0645 \u064a\u064f\u0633\u062c\u0651\u064e\u0644 \u062a\u0627\u0631\u064a\u062e \u0622\u062e\u0631 \u062a\u063a\u064a\u064a\u0631 \u0632\u064a\u062a \u0628\u0639\u062f. \u064a\u064f\u0633\u062c\u0651\u064e\u0644 \u0639\u0646\u062f \u0627\u0644\u0636\u063a\u0637 \u0639\u0644\u0649 \u062a\u0645 \u062a\u063a\u064a\u064a\u0631 \u0627\u0644\u0632\u064a\u062a."
++    const-string v1, "No oil change date recorded yet. It is recorded when you press Oil changed."
++    invoke-static {p0, v0, v1}, Lcom/mycarlauncher/pro/DarbMaintenance;->tr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    move-result-object v0
++    return-object v0
++    :cond_0
++    new-instance v0, Ljava/text/SimpleDateFormat;
++    const-string v1, "yyyy-MM-dd"
++    sget-object v2, Ljava/util/Locale;->US:Ljava/util/Locale;
++    invoke-direct {v0, v1, v2}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;Ljava/util/Locale;)V
++    new-instance v1, Ljava/util/Date;
++    invoke-direct {v1, v4, v5}, Ljava/util/Date;-><init>(J)V
++    invoke-virtual {v0, v1}, Ljava/text/SimpleDateFormat;->format(Ljava/util/Date;)Ljava/lang/String;
++    move-result-object v0
++    const-string v1, "\u0622\u062e\u0631 \u062a\u063a\u064a\u064a\u0631 \u0632\u064a\u062a \u0645\u0633\u062c\u0651\u0644: "
++    const-string v2, "Last oil change recorded: "
++    invoke-static {p0, v1, v2}, Lcom/mycarlauncher/pro/DarbMaintenance;->tr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    move-result-object v1
++    new-instance v2, Ljava/lang/StringBuilder;
++    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
++    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    move-result-object v0
++    return-object v0
++.end method
++
++.method static addTo(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
++    .locals 4
++    invoke-static {p0}, Lcom/mycarlauncher/pro/DarbMaintDates;->line(Landroid/app/Activity;)Ljava/lang/String;
++    move-result-object v0
++    const/16 v1, 0x12
++    invoke-static {p0, v0, v1}, Lcom/mycarlauncher/pro/DarbMaintenance;->label(Landroid/app/Activity;Ljava/lang/String;I)Landroid/widget/TextView;
++    move-result-object v0
++    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++    new-instance v0, Landroid/widget/Button;
++    invoke-direct {v0, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
++    const-string v1, "\u062a\u0630\u0643\u064a\u0631 \u0628\u0645\u0648\u0639\u062f \u0627\u0644\u0635\u064a\u0627\u0646\u0629 \u0628\u0627\u0644\u062a\u0627\u0631\u064a\u062e (\u062a\u062d\u062f\u062f\u0647 \u0623\u0646\u062a)"
++    const-string v2, "Date reminder for service (you set the date)"
++    invoke-static {p0, v1, v2}, Lcom/mycarlauncher/pro/DarbMaintenance;->tr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    move-result-object v1
++    invoke-virtual {v0, v1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
++    new-instance v1, Lcom/mycarlauncher/pro/DarbCarRows$Go;
++    const/4 v2, 0x1
++    invoke-direct {v1, p0, v2}, Lcom/mycarlauncher/pro/DarbCarRows$Go;-><init>(Landroid/app/Activity;I)V
++    new-instance v2, Lcom/mycarlauncher/pro/DarbMaintDates$Click;
++    invoke-direct {v2, v1}, Lcom/mycarlauncher/pro/DarbMaintDates$Click;-><init>(Ljava/lang/Runnable;)V
++    invoke-virtual {v0, v2}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++    return-void
++.end method
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes11/com/mycarlauncher/pro/DarbMaintenance.smali src116/smali_classes11/com/mycarlauncher/pro/DarbMaintenance.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes11/com/mycarlauncher/pro/DarbMaintenance.smali	2026-11-28 14:54:39.000000000 +0300
++++ src116/smali_classes11/com/mycarlauncher/pro/DarbMaintenance.smali	2026-11-29 17:14:16.019500712 +0300
+@@ -834,6 +834,8 @@
+     :try_start_0
+     invoke-static {p0}, Lcom/mycarlauncher/pro/DarbMaintenance;->init(Landroid/content/Context;)V
+ 
++    invoke-static {p0}, Lcom/mycarlauncher/pro/DarbMaintDates;->stamp(Landroid/content/Context;)V
++
+     sget-object p0, Lcom/mycarlauncher/pro/DarbMaintenance;->state:Lcom/mycarlauncher/pro/DarbMaintenancePolicy$State;
+ 
+     invoke-static {p0}, Lcom/mycarlauncher/pro/DarbMaintenancePolicy;->serviced(Lcom/mycarlauncher/pro/DarbMaintenancePolicy$State;)Lcom/mycarlauncher/pro/DarbMaintenancePolicy$State;
+@@ -1194,6 +1196,8 @@
+     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+ 
+     .line 28
++    invoke-static {p0, v0}, Lcom/mycarlauncher/pro/DarbMaintDates;->addTo(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
++
+     new-instance v1, Landroid/widget/ScrollView;
+ 
+     invoke-direct {v1, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes11/com/mycarlauncher/pro/DarbSystemSettings.smali src116/smali_classes11/com/mycarlauncher/pro/DarbSystemSettings.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes11/com/mycarlauncher/pro/DarbSystemSettings.smali	2026-11-28 14:54:39.000000000 +0300
++++ src116/smali_classes11/com/mycarlauncher/pro/DarbSystemSettings.smali	2026-11-29 17:22:27.718493371 +0300
+@@ -314,7 +314,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_3
++    goto :cond_3
+ 
+     const-string v1, "\u0647\u0630\u0647 \u0646\u0633\u062e\u0629 TEST v2 \u0645\u0633\u062a\u0642\u0644\u0629. \u0627\u0644\u062a\u062d\u062f\u064a\u062b \u0627\u0644\u062f\u0627\u062e\u0644\u064a \u0648\u0625\u0634\u0639\u0627\u0631\u0627\u062a\u0647 \u063a\u064a\u0631 \u0645\u062a\u0627\u062d\u064a\u0646 \u0644\u0647\u0630\u0627 \u0627\u0644\u062a\u0648\u0642\u064a\u0639 \u062d\u0627\u0644\u064a\u064b\u0627\u061b \u0644\u0645 \u0646\u063a\u064a\u0651\u0631 \u0641\u062d\u0635 \u0627\u0644\u0647\u0648\u064a\u0629 \u0644\u064a\u0642\u0628\u0644 \u062d\u0632\u0645\u0629 \u0623\u062e\u0631\u0649."
+ 
+@@ -333,6 +333,10 @@
+     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+ 
+     :cond_3
++    const-string v1, "\u0623\u062f\u0648\u0627\u062a \u0648\u0645\u0644\u0641\u0627\u062a"
++    const-string v2, "Tools and files"
++    invoke-static {p0, v0, v1, v2}, Lcom/mycarlauncher/pro/DarbUiPolish;->section(Landroid/app/Activity;Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;)V
++
+     invoke-static {p0, v0}, Lcom/mycarlauncher/pro/DarbGpsTestUi;->add(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
+ 
+     invoke-static {p0, v0}, Lcom/mycarlauncher/pro/DarbReminders;->add(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes11/com/mycarlauncher/pro/DarbUiPolish.smali src116/smali_classes11/com/mycarlauncher/pro/DarbUiPolish.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes11/com/mycarlauncher/pro/DarbUiPolish.smali	1970-01-01 04:00:00.000000000 +0400
++++ src116/smali_classes11/com/mycarlauncher/pro/DarbUiPolish.smali	2026-11-29 17:22:27.706493253 +0300
+@@ -0,0 +1,22 @@
++.class final Lcom/mycarlauncher/pro/DarbUiPolish;
++.super Ljava/lang/Object;
++.source "DarbUiPolish.java"
++
++.method static section(Landroid/app/Activity;Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;)V
++    .locals 5
++    invoke-static {p0, p2, p3}, Lcom/mycarlauncher/pro/DarbMaintenance;->tr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    move-result-object v0
++    const/16 v1, 0x15
++    invoke-static {p0, v0, v1}, Lcom/mycarlauncher/pro/DarbMaintenance;->label(Landroid/app/Activity;Ljava/lang/String;I)Landroid/widget/TextView;
++    move-result-object v0
++    const/4 v1, 0x0
++    const/16 v2, 0x16
++    invoke-static {p0, v2}, Lcom/mycarlauncher/pro/DarbVisual;->dp(Landroid/content/Context;I)I
++    move-result v2
++    const/4 v3, 0x6
++    invoke-static {p0, v3}, Lcom/mycarlauncher/pro/DarbVisual;->dp(Landroid/content/Context;I)I
++    move-result v3
++    invoke-virtual {v0, v1, v2, v1, v3}, Landroid/widget/TextView;->setPadding(IIII)V
++    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++    return-void
++.end method
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes2/com/mycarlauncher/pro/DashView.smali src116/smali_classes2/com/mycarlauncher/pro/DashView.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes2/com/mycarlauncher/pro/DashView.smali	2026-11-28 14:54:38.000000000 +0300
++++ src116/smali_classes2/com/mycarlauncher/pro/DashView.smali	2026-11-29 17:12:02.122163856 +0300
+@@ -5659,6 +5659,16 @@
+ 
+     move-result-object v0
+ 
++    invoke-static {v0}, Lcom/mycarlauncher/pro/DarbLite;->on(Landroid/content/Context;)Z
++
++    move-result v1
++
++    if-eqz v1, :darb_lite_ok
++
++    return-void
++
++    :darb_lite_ok
++
+     invoke-static {v0}, Lcom/mycarlauncher/pro/FocusSettings;->showBrand(Landroid/content/Context;)Z
+ 
+     move-result v0
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes2/com/mycarlauncher/pro/Radio.smali src116/smali_classes2/com/mycarlauncher/pro/Radio.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes2/com/mycarlauncher/pro/Radio.smali	2026-11-29 13:10:31.000000000 +0300
++++ src116/smali_classes2/com/mycarlauncher/pro/Radio.smali	2026-11-29 17:12:02.118163815 +0300
+@@ -1803,20 +1803,16 @@
+     move-result-object v2
+     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+     move-result v2
+-    if-nez v2, :manual_unavailable
++    if-nez v2, :cond_0
+ 
+     invoke-virtual {v1, v0}, Landroid/content/pm/PackageManager;->getLaunchIntentForPackage(Ljava/lang/String;)Landroid/content/Intent;
+ 
+     move-result-object v2
+ 
+-    if-eqz v2, :manual_unavailable
++    if-eqz v2, :cond_0
+ 
+     return-object v0
+ 
+-    :manual_unavailable
+-    const-string v0, ""
+-    return-object v0
+-
+     .line 180
+     :cond_0
+     sget-object v2, Lcom/mycarlauncher/pro/Radio;->KNOWN_CAR_RADIO_PKGS:[Ljava/lang/String;
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/DarbCarRows$Go.smali src116/smali_classes3/com/mycarlauncher/pro/DarbCarRows$Go.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/DarbCarRows$Go.smali	1970-01-01 04:00:00.000000000 +0400
++++ src116/smali_classes3/com/mycarlauncher/pro/DarbCarRows$Go.smali	2026-11-29 17:12:02.150164139 +0300
+@@ -0,0 +1,28 @@
++.class final Lcom/mycarlauncher/pro/DarbCarRows$Go;
++.super Ljava/lang/Object;
++.source "DarbCarRows.java"
++
++.implements Ljava/lang/Runnable;
++
++.field final act:Landroid/app/Activity;
++.field final mode:I
++
++.method constructor <init>(Landroid/app/Activity;I)V
++    .locals 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++    iput-object p1, p0, Lcom/mycarlauncher/pro/DarbCarRows$Go;->act:Landroid/app/Activity;
++    iput p2, p0, Lcom/mycarlauncher/pro/DarbCarRows$Go;->mode:I
++    return-void
++.end method
++
++.method public run()V
++    .locals 2
++    iget-object v0, p0, Lcom/mycarlauncher/pro/DarbCarRows$Go;->act:Landroid/app/Activity;
++    iget v1, p0, Lcom/mycarlauncher/pro/DarbCarRows$Go;->mode:I
++    if-nez v1, :cond_0
++    invoke-static {v0}, Lcom/mycarlauncher/pro/DarbMaintenance;->show(Landroid/app/Activity;)V
++    return-void
++    :cond_0
++    invoke-static {v0}, Lcom/mycarlauncher/pro/DarbReminders;->show(Landroid/app/Activity;)V
++    return-void
++.end method
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/DarbCarRows.smali src116/smali_classes3/com/mycarlauncher/pro/DarbCarRows.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/DarbCarRows.smali	1970-01-01 04:00:00.000000000 +0400
++++ src116/smali_classes3/com/mycarlauncher/pro/DarbCarRows.smali	2026-11-29 17:12:02.150164139 +0300
+@@ -0,0 +1,42 @@
++.class public final Lcom/mycarlauncher/pro/DarbCarRows;
++.super Ljava/lang/Object;
++.source "DarbCarRows.java"
++
++.method static add(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
++    .locals 9
++    const-string v0, "\u0627\u0644\u0635\u064a\u0627\u0646\u0629 \u0648\u062d\u0633\u0627\u0628 \u0627\u0644\u0643\u064a\u0644\u0648\u0645\u062a\u0631\u0627\u062a"
++    const-string v1, "Maintenance and kilometres"
++    invoke-static {p0, v0, v1}, Lcom/mycarlauncher/pro/DarbMaintenance;->tr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    move-result-object v3
++    const-string v0, "\u062a\u063a\u064a\u064a\u0631 \u0627\u0644\u0632\u064a\u062a \u0648\u0627\u0644\u0645\u062a\u0628\u0642\u064a. \u0627\u0644\u0645\u0633\u0627\u0641\u0629 \u0645\u062d\u0633\u0648\u0628\u0629 \u0645\u0646 GPS \u0648\u0644\u064a\u0633\u062a \u0642\u0631\u0627\u0621\u0629 \u0639\u062f\u0627\u062f \u0627\u0644\u0633\u064a\u0627\u0631\u0629"
++    const-string v1, "Oil change and remaining distance. Distance is calculated from GPS, not a car odometer reading"
++    invoke-static {p0, v0, v1}, Lcom/mycarlauncher/pro/DarbMaintenance;->tr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    move-result-object v4
++    const-string v0, "\u0641\u062a\u062d"
++    const-string v1, "Open"
++    invoke-static {p0, v0, v1}, Lcom/mycarlauncher/pro/DarbMaintenance;->tr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    move-result-object v5
++    new-instance v6, Lcom/mycarlauncher/pro/DarbCarRows$Go;
++    const/4 v0, 0x0
++    invoke-direct {v6, p0, v0}, Lcom/mycarlauncher/pro/DarbCarRows$Go;-><init>(Landroid/app/Activity;I)V
++    const-string v2, "darb_car_maintenance"
++    move-object v0, p0
++    move-object v1, p1
++    invoke-static/range {v0 .. v6}, Lcom/mycarlauncher/pro/UnifiedSettings;->action(Landroid/app/Activity;Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
++    const-string v0, "\u062a\u0630\u0643\u064a\u0631\u0627\u062a \u0627\u0644\u0641\u062d\u0635 \u0648\u0627\u0644\u062a\u0623\u0645\u064a\u0646"
++    const-string v1, "Inspection and insurance reminders"
++    invoke-static {p0, v0, v1}, Lcom/mycarlauncher/pro/DarbMaintenance;->tr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    move-result-object v3
++    const-string v0, "\u0627\u0644\u0641\u062d\u0635 \u0627\u0644\u062f\u0648\u0631\u064a \u0648\u062a\u0623\u0645\u064a\u0646 \u0627\u0644\u0645\u0631\u0643\u0628\u0629 \u0648\u062a\u0630\u0643\u064a\u0631\u0627\u062a \u0634\u062e\u0635\u064a\u0629"
++    const-string v1, "Periodic inspection, vehicle insurance and personal reminders"
++    invoke-static {p0, v0, v1}, Lcom/mycarlauncher/pro/DarbMaintenance;->tr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    move-result-object v4
++    new-instance v6, Lcom/mycarlauncher/pro/DarbCarRows$Go;
++    const/4 v0, 0x1
++    invoke-direct {v6, p0, v0}, Lcom/mycarlauncher/pro/DarbCarRows$Go;-><init>(Landroid/app/Activity;I)V
++    const-string v2, "darb_car_reminders"
++    move-object v0, p0
++    move-object v1, p1
++    invoke-static/range {v0 .. v6}, Lcom/mycarlauncher/pro/UnifiedSettings;->action(Landroid/app/Activity;Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
++    return-void
++.end method
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/DarbLite.smali src116/smali_classes3/com/mycarlauncher/pro/DarbLite.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/DarbLite.smali	1970-01-01 04:00:00.000000000 +0400
++++ src116/smali_classes3/com/mycarlauncher/pro/DarbLite.smali	2026-11-29 17:12:01.766160253 +0300
+@@ -0,0 +1,74 @@
++.class public final Lcom/mycarlauncher/pro/DarbLite;
++.super Ljava/lang/Object;
++.source "DarbLite.java"
++
++.method public static add(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
++    .locals 7
++
++    const-string v1, "\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u062e\u0641\u064a\u0641 (\u064a\u0642\u0644\u0644 \u0627\u0644\u062d\u0631\u0643\u0629 \u0648\u0627\u0644\u0632\u062e\u0631\u0641\u0629)"
++
++    const-string v2, "Lite mode (less motion and decoration)"
++
++    invoke-static {p0, v1, v2}, Lcom/mycarlauncher/pro/CarUi;->tr(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v3
++
++    const-string v5, "darb_lite_mode"
++
++    const/4 v6, 0x0
++
++    const-string v2, "darb_lite_mode_row"
++
++    const-string v4, "music"
++
++    move-object v0, p0
++
++    move-object v1, p1
++
++    invoke-static/range {v0 .. v6}, Lcom/mycarlauncher/pro/UnifiedSettings;->toggle(Landroid/app/Activity;Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
++
++    return-void
++.end method
++
++.method public static motion(Landroid/content/SharedPreferences;Ljava/lang/String;Z)Z
++    .locals 2
++
++    const-string v0, "darb_lite_mode"
++
++    const/4 v1, 0x0
++
++    invoke-interface {p0, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_0
++
++    return v1
++
++    :cond_0
++    invoke-interface {p0, p1, p2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
++
++    move-result v0
++
++    return v0
++.end method
++
++.method public static on(Landroid/content/Context;)Z
++    .locals 2
++
++    const-string v0, "mycar_pro"
++
++    const/4 v1, 0x0
++
++    invoke-virtual {p0, v0, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
++
++    move-result-object v0
++
++    const-string p0, "darb_lite_mode"
++
++    invoke-interface {v0, p0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
++
++    move-result p0
++
++    return p0
++.end method
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/DarbRadioStyle.smali src116/smali_classes3/com/mycarlauncher/pro/DarbRadioStyle.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/DarbRadioStyle.smali	1970-01-01 04:00:00.000000000 +0400
++++ src116/smali_classes3/com/mycarlauncher/pro/DarbRadioStyle.smali	2026-11-29 17:12:01.766160253 +0300
+@@ -0,0 +1,316 @@
++.class public final Lcom/mycarlauncher/pro/DarbRadioStyle;
++.super Ljava/lang/Object;
++.source "DarbRadioStyle.java"
++
++.method static box(Landroid/view/View;II)Landroid/graphics/drawable/GradientDrawable;
++    .locals 4
++    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
++    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
++    invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
++    invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
++    move-result-object v1
++    invoke-virtual {v1}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
++    move-result-object v1
++    iget v1, v1, Landroid/util/DisplayMetrics;->density:F
++    const/high16 v2, 0x41600000    # 14.0f
++    mul-float/2addr v2, v1
++    invoke-virtual {v0, v2}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
++    if-eqz p2, :cond_0
++    const/high16 v2, 0x40000000    # 2.0f
++    mul-float/2addr v2, v1
++    float-to-int v2, v2
++    invoke-virtual {v0, v2, p2}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
++    :cond_0
++    return-object v0
++.end method
++
++.method static secondary(Landroid/widget/Button;)V
++    .locals 2
++    const v0, -0xe1cfb0
++    const/4 v1, 0x0
++    invoke-static {p0, v0, v1}, Lcom/mycarlauncher/pro/DarbRadioStyle;->box(Landroid/view/View;II)Landroid/graphics/drawable/GradientDrawable;
++    move-result-object v0
++    invoke-virtual {p0, v0}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
++    const/4 v0, -0x1
++    invoke-virtual {p0, v0}, Landroid/widget/Button;->setTextColor(I)V
++    const/4 v0, 0x0
++    invoke-virtual {p0, v0}, Landroid/widget/Button;->setAllCaps(Z)V
++    sget-object v0, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
++    invoke-virtual {p0, v0}, Landroid/widget/Button;->setTypeface(Landroid/graphics/Typeface;)V
++    return-void
++.end method
++
++.method static primary(Landroid/widget/Button;)V
++    .locals 2
++    const v0, -0xd02f4c
++    const/4 v1, 0x0
++    invoke-static {p0, v0, v1}, Lcom/mycarlauncher/pro/DarbRadioStyle;->box(Landroid/view/View;II)Landroid/graphics/drawable/GradientDrawable;
++    move-result-object v0
++    invoke-virtual {p0, v0}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
++    const v0, -0xf9dbe1
++    invoke-virtual {p0, v0}, Landroid/widget/Button;->setTextColor(I)V
++    const/high16 v0, 0x41b00000    # 22.0f
++    invoke-virtual {p0, v0}, Landroid/widget/Button;->setTextSize(F)V
++    return-void
++.end method
++
++.method static card(Landroid/view/View;Z)V
++    .locals 3
++    const v0, -0xe9dac1
++    const/4 v1, 0x0
++    if-eqz p1, :cond_0
++    const v0, -0xe8cfb9
++    const v1, -0xd02f4c
++    :cond_0
++    invoke-static {p0, v0, v1}, Lcom/mycarlauncher/pro/DarbRadioStyle;->box(Landroid/view/View;II)Landroid/graphics/drawable/GradientDrawable;
++    move-result-object v0
++    invoke-virtual {p0, v0}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
++    invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
++    move-result-object v0
++    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
++    move-result-object v0
++    iget v0, v0, Landroid/util/DisplayMetrics;->density:F
++    const/high16 v1, 0x42a80000    # 84.0f
++    mul-float/2addr v0, v1
++    float-to-int v0, v0
++    invoke-virtual {p0, v0}, Landroid/view/View;->setMinimumHeight(I)V
++    return-void
++.end method
++
++.field static ad:Landroid/widget/BaseAdapter;
++.field static last:I
++
++.method static bind(Landroid/widget/BaseAdapter;)V
++    .locals 1
++    sput-object p0, Lcom/mycarlauncher/pro/DarbRadioStyle;->ad:Landroid/widget/BaseAdapter;
++    const/4 v0, -0x1
++    sput v0, Lcom/mycarlauncher/pro/DarbRadioStyle;->last:I
++    return-void
++.end method
++
++.method static internet()Z
++    .locals 2
++    sget-object v0, Lcom/mycarlauncher/pro/DarbRadio;->app:Landroid/content/Context;
++    if-nez v0, :cond_0
++    const/4 v0, 0x1
++    return v0
++    :cond_0
++    invoke-static {v0}, Lcom/mycarlauncher/pro/AudioCenter;->source(Landroid/content/Context;)Ljava/lang/String;
++    move-result-object v0
++    const-string v1, "internet"
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v0
++    return v0
++.end method
++
++.method static playing(I)Z
++    .locals 2
++    invoke-static {}, Lcom/mycarlauncher/pro/DarbRadioStyle;->internet()Z
++    move-result v0
++    if-eqz v0, :cond_no
++    invoke-static {}, Lcom/mycarlauncher/pro/DarbRadio;->state()I
++    move-result v0
++    const/4 v1, 0x1
++    if-eq v0, v1, :cond_chk
++    const/4 v1, 0x2
++    if-ne v0, v1, :cond_no
++    :cond_chk
++    invoke-static {}, Lcom/mycarlauncher/pro/DarbRadio;->index()I
++    move-result v0
++    if-ne v0, p0, :cond_no
++    const/4 v0, 0x1
++    return v0
++    :cond_no
++    const/4 v0, 0x0
++    return v0
++.end method
++
++.method static tick()V
++    .locals 3
++    sget-object v0, Lcom/mycarlauncher/pro/DarbRadioStyle;->ad:Landroid/widget/BaseAdapter;
++    if-nez v0, :cond_0
++    return-void
++    :cond_0
++    invoke-static {}, Lcom/mycarlauncher/pro/DarbRadio;->index()I
++    move-result v1
++    add-int/lit8 v1, v1, 0x1
++    mul-int/lit8 v1, v1, 0x10
++    invoke-static {}, Lcom/mycarlauncher/pro/DarbRadio;->state()I
++    move-result v2
++    mul-int/lit8 v2, v2, 0x2
++    add-int/2addr v1, v2
++    invoke-static {}, Lcom/mycarlauncher/pro/DarbRadioStyle;->internet()Z
++    move-result v2
++    if-eqz v2, :cond_1
++    add-int/lit8 v1, v1, 0x1
++    :cond_1
++    sget v2, Lcom/mycarlauncher/pro/DarbRadioStyle;->last:I
++    if-ne v1, v2, :cond_2
++    return-void
++    :cond_2
++    sput v1, Lcom/mycarlauncher/pro/DarbRadioStyle;->last:I
++    invoke-virtual {v0}, Landroid/widget/BaseAdapter;->notifyDataSetChanged()V
++    return-void
++.end method
++
++.method static nowCard(Landroid/content/Context;)Landroid/widget/LinearLayout;
++    .locals 4
++    new-instance v0, Landroid/widget/LinearLayout;
++    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++    const/4 v1, 0x1
++    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
++    const/16 v1, 0x10
++    invoke-static {p0, v1}, Lcom/mycarlauncher/pro/DarbRadio;->dp(Landroid/content/Context;I)I
++    move-result v1
++    const/16 v2, 0x8
++    invoke-static {p0, v2}, Lcom/mycarlauncher/pro/DarbRadio;->dp(Landroid/content/Context;I)I
++    move-result v2
++    invoke-virtual {v0, v1, v2, v1, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
++    const v1, -0xe9dac1
++    const/4 v2, 0x0
++    invoke-static {v0, v1, v2}, Lcom/mycarlauncher/pro/DarbRadioStyle;->box(Landroid/view/View;II)Landroid/graphics/drawable/GradientDrawable;
++    move-result-object v1
++    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
++    return-object v0
++.end method
++
++.method static circle(Landroid/widget/Button;Ljava/lang/String;Z)V
++    .locals 4
++    invoke-virtual {p0}, Landroid/widget/Button;->getText()Ljava/lang/CharSequence;
++    move-result-object v0
++    invoke-virtual {p0, v0}, Landroid/widget/Button;->setContentDescription(Ljava/lang/CharSequence;)V
++    invoke-virtual {p0, p1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
++    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
++    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
++    const/4 v1, 0x1
++    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
++    const v1, -0xe1cfb0
++    const v2, -0x1
++    const/high16 v3, 0x41a00000    # 20.0f
++    if-eqz p2, :cond_0
++    const v1, -0xd02f4c
++    const v2, -0xf9dbe1
++    const/high16 v3, 0x41f00000    # 30.0f
++    :cond_0
++    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
++    invoke-virtual {p0, v0}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
++    invoke-virtual {p0, v2}, Landroid/widget/Button;->setTextColor(I)V
++    invoke-virtual {p0, v3}, Landroid/widget/Button;->setTextSize(F)V
++    const/4 v0, 0x0
++    invoke-virtual {p0, v0}, Landroid/widget/Button;->setAllCaps(Z)V
++    invoke-virtual {p0, v0, v0, v0, v0}, Landroid/widget/Button;->setPadding(IIII)V
++    invoke-virtual {p0, v0}, Landroid/widget/Button;->setMinWidth(I)V
++    invoke-virtual {p0, v0}, Landroid/widget/Button;->setMinHeight(I)V
++    invoke-virtual {p0, v0}, Landroid/widget/Button;->setMinimumWidth(I)V
++    invoke-virtual {p0, v0}, Landroid/widget/Button;->setMinimumHeight(I)V
++    return-void
++.end method
++
++.method static lp(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
++    .locals 4
++    invoke-static {p0, p1}, Lcom/mycarlauncher/pro/DarbRadio;->dp(Landroid/content/Context;I)I
++    move-result v0
++    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
++    invoke-direct {v1, v0, v0}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
++    const/16 v2, 0xa
++    invoke-static {p0, v2}, Lcom/mycarlauncher/pro/DarbRadio;->dp(Landroid/content/Context;I)I
++    move-result v2
++    const/4 v3, 0x0
++    invoke-virtual {v1, v2, v3, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
++    return-object v1
++.end method
++
++.method static panel(Landroid/view/View;)V
++    .locals 3
++    const v0, -0xf2e9da
++    const/4 v1, 0x0
++    invoke-static {p0, v0, v1}, Lcom/mycarlauncher/pro/DarbRadioStyle;->box(Landroid/view/View;II)Landroid/graphics/drawable/GradientDrawable;
++    move-result-object v0
++    const/high16 v1, 0x41c00000    # 24.0f
++    invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
++    move-result-object v2
++    invoke-virtual {v2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
++    move-result-object v2
++    iget v2, v2, Landroid/util/DisplayMetrics;->density:F
++    mul-float/2addr v1, v2
++    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
++    invoke-virtual {p0, v0}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
++    return-void
++.end method
++
++.method static clear(Landroid/app/Dialog;)V
++    .locals 2
++    invoke-virtual {p0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
++    move-result-object v0
++    if-nez v0, :cond_0
++    return-void
++    :cond_0
++    new-instance v1, Landroid/graphics/drawable/ColorDrawable;
++    const/4 p0, 0x0
++    invoke-direct {v1, p0}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
++    invoke-virtual {v0, v1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
++    return-void
++.end method
++
++.method static track(IIF)Landroid/graphics/drawable/GradientDrawable;
++    .locals 2
++    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
++    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
++    invoke-virtual {v0, p0}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
++    invoke-virtual {v0, p2}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
++    const/4 v1, -0x1
++    invoke-virtual {v0, v1, p1}, Landroid/graphics/drawable/GradientDrawable;->setSize(II)V
++    return-object v0
++.end method
++
++.method static slider(Landroid/widget/SeekBar;)V
++    .locals 7
++    invoke-virtual {p0}, Landroid/widget/SeekBar;->getContext()Landroid/content/Context;
++    move-result-object v0
++    const/16 v1, 0xa
++    invoke-static {v0, v1}, Lcom/mycarlauncher/pro/DarbRadio;->dp(Landroid/content/Context;I)I
++    move-result v1
++    const/high16 v2, 0x40a00000    # 5.0f
++    invoke-virtual {p0}, Landroid/widget/SeekBar;->getResources()Landroid/content/res/Resources;
++    move-result-object v3
++    invoke-virtual {v3}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
++    move-result-object v3
++    iget v3, v3, Landroid/util/DisplayMetrics;->density:F
++    mul-float/2addr v2, v3
++    const v3, -0xd5c4a4
++    invoke-static {v3, v1, v2}, Lcom/mycarlauncher/pro/DarbRadioStyle;->track(IIF)Landroid/graphics/drawable/GradientDrawable;
++    move-result-object v3
++    const v4, -0xd02f4c
++    invoke-static {v4, v1, v2}, Lcom/mycarlauncher/pro/DarbRadioStyle;->track(IIF)Landroid/graphics/drawable/GradientDrawable;
++    move-result-object v4
++    new-instance v5, Landroid/graphics/drawable/ClipDrawable;
++    const v6, 0x800003
++    const/4 v1, 0x1
++    invoke-direct {v5, v4, v6, v1}, Landroid/graphics/drawable/ClipDrawable;-><init>(Landroid/graphics/drawable/Drawable;II)V
++    const/4 v6, 0x2
++    new-array v6, v6, [Landroid/graphics/drawable/Drawable;
++    const/4 v1, 0x0
++    aput-object v3, v6, v1
++    const/4 v1, 0x1
++    aput-object v5, v6, v1
++    new-instance v3, Landroid/graphics/drawable/LayerDrawable;
++    invoke-direct {v3, v6}, Landroid/graphics/drawable/LayerDrawable;-><init>([Landroid/graphics/drawable/Drawable;)V
++    const/4 v1, 0x0
++    const v6, 0x1020000
++    invoke-virtual {v3, v1, v6}, Landroid/graphics/drawable/LayerDrawable;->setId(II)V
++    const/4 v1, 0x1
++    const v6, 0x102000d
++    invoke-virtual {v3, v1, v6}, Landroid/graphics/drawable/LayerDrawable;->setId(II)V
++    invoke-virtual {p0, v3}, Landroid/widget/SeekBar;->setProgressDrawable(Landroid/graphics/drawable/Drawable;)V
++    new-instance v3, Landroid/graphics/drawable/GradientDrawable;
++    invoke-direct {v3}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
++    invoke-virtual {v3, v1}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
++    const v4, -0xd02f4c
++    invoke-virtual {v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
++    const/16 v4, 0x1c
++    invoke-static {v0, v4}, Lcom/mycarlauncher/pro/DarbRadio;->dp(Landroid/content/Context;I)I
++    move-result v4
++    invoke-virtual {v3, v4, v4}, Landroid/graphics/drawable/GradientDrawable;->setSize(II)V
++    invoke-virtual {p0, v3}, Landroid/widget/SeekBar;->setThumb(Landroid/graphics/drawable/Drawable;)V
++    return-void
++.end method
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/PlayerDesignSettings.smali src116/smali_classes3/com/mycarlauncher/pro/PlayerDesignSettings.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/PlayerDesignSettings.smali	2026-11-28 14:54:40.000000000 +0300
++++ src116/smali_classes3/com/mycarlauncher/pro/PlayerDesignSettings.smali	2026-11-29 17:12:01.770160294 +0300
+@@ -240,6 +240,12 @@
+ 
+     move-result-object v5
+ 
++    new-instance v7, Lcom/mycarlauncher/pro/ServiceSettingsUi$$ExternalSyntheticLambda0;
++
++    invoke-direct {v7, v13}, Lcom/mycarlauncher/pro/ServiceSettingsUi$$ExternalSyntheticLambda0;-><init>(Ljava/lang/Runnable;)V
++
++    invoke-virtual {v12, v7}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++
+     .line 16
+     new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+ 
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/PlayerDesigns$Frame.smali src116/smali_classes3/com/mycarlauncher/pro/PlayerDesigns$Frame.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/PlayerDesigns$Frame.smali	2026-11-28 14:54:40.000000000 +0300
++++ src116/smali_classes3/com/mycarlauncher/pro/PlayerDesigns$Frame.smali	2026-11-29 17:12:01.774160334 +0300
+@@ -1041,7 +1041,7 @@
+ 
+     const-string v3, "audio_visual_motion"
+ 
+-    invoke-interface {v2, v3, v15}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {v2, v3, v15}, Lcom/mycarlauncher/pro/DarbLite;->motion(Landroid/content/SharedPreferences;Ljava/lang/String;Z)Z
+ 
+     move-result v2
+ 
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/SettingsLanding.smali src116/smali_classes3/com/mycarlauncher/pro/SettingsLanding.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/SettingsLanding.smali	2026-11-28 14:54:40.000000000 +0300
++++ src116/smali_classes3/com/mycarlauncher/pro/SettingsLanding.smali	2026-11-29 17:12:18.338326626 +0300
+@@ -4709,7 +4709,7 @@
+ 
+     move-result v3
+ 
+-    div-int/lit8 v0, v0, 0x5
++    div-int/lit8 v0, v0, 0x3
+ 
+     const/16 v4, 0x6c
+ 
+@@ -4717,7 +4717,7 @@
+ 
+     move-result v0
+ 
+-    const/16 v4, 0xa0
++    const/16 v4, 0xc8
+ 
+     invoke-static {v4, v0}, Ljava/lang/Math;->min(II)I
+ 
+@@ -5379,6 +5379,8 @@
+     :cond_1
+     invoke-static {p0, p1}, Lcom/mycarlauncher/pro/VehicleHealthUi;->settings(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
+ 
++    invoke-static {p0, p1}, Lcom/mycarlauncher/pro/DarbCarRows;->add(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
++
+     .line 637
+     return-void
+ .end method
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/SettingsLayout.smali src116/smali_classes3/com/mycarlauncher/pro/SettingsLayout.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes3/com/mycarlauncher/pro/SettingsLayout.smali	2026-11-28 14:54:40.000000000 +0300
++++ src116/smali_classes3/com/mycarlauncher/pro/SettingsLayout.smali	2026-11-29 17:13:40.467146470 +0300
+@@ -351,19 +351,19 @@
+     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
+ 
+     .line 41
+-    const/high16 v2, 0x41600000    # 14.0f
++    const/high16 v2, 0x41a00000    # 20.0f
+ 
+     invoke-static {p0, v2}, Lcom/mycarlauncher/pro/CarUi;->dp(Landroid/content/Context;F)I
+ 
+     move-result v2
+ 
+-    const/high16 v3, 0x41100000    # 9.0f
++    const/high16 v3, 0x41800000    # 16.0f
+ 
+     invoke-static {p0, v3}, Lcom/mycarlauncher/pro/CarUi;->dp(Landroid/content/Context;F)I
+ 
+     move-result v4
+ 
+-    const/high16 v5, 0x41400000    # 12.0f
++    const/high16 v5, 0x41a00000    # 20.0f
+ 
+     invoke-static {p0, v5}, Lcom/mycarlauncher/pro/CarUi;->dp(Landroid/content/Context;F)I
+ 
+@@ -393,7 +393,7 @@
+ 
+     new-instance p4, Landroid/widget/LinearLayout$LayoutParams;
+ 
+-    const/high16 p5, 0x42200000    # 40.0f
++    const/high16 p5, 0x42500000    # 52.0f
+ 
+     invoke-static {p0, p5}, Lcom/mycarlauncher/pro/CarUi;->dp(Landroid/content/Context;F)I
+ 
+@@ -424,7 +424,7 @@
+     invoke-virtual {p1, p4, v1, p5, v1}, Landroid/widget/LinearLayout;->setPaddingRelative(IIII)V
+ 
+     .line 48
+-    const/16 p4, 0x18
++    const/16 p4, 0x1c
+ 
+     invoke-static {p0, p2, p4, v2}, Lcom/mycarlauncher/pro/UnifiedSettings;->text(Landroid/app/Activity;Ljava/lang/String;IZ)Landroid/widget/TextView;
+ 
+@@ -433,7 +433,7 @@
+     invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+ 
+     .line 49
+-    const/16 p2, 0xf
++    const/16 p2, 0x11
+ 
+     invoke-static {p0, p3, p2, v1}, Lcom/mycarlauncher/pro/UnifiedSettings;->text(Landroid/app/Activity;Ljava/lang/String;IZ)Landroid/widget/TextView;
+ 
+@@ -447,7 +447,7 @@
+     invoke-virtual {p2, p3}, Landroid/widget/TextView;->setTextColor(I)V
+ 
+     .line 51
+-    const/high16 p3, 0x40800000    # 4.0f
++    const/high16 p3, 0x40c00000    # 6.0f
+ 
+     invoke-static {p0, p3}, Lcom/mycarlauncher/pro/CarUi;->dp(Landroid/content/Context;F)I
+ 
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes5/com/mycarlauncher/pro/DarbRadio$2.smali src116/smali_classes5/com/mycarlauncher/pro/DarbRadio$2.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes5/com/mycarlauncher/pro/DarbRadio$2.smali	2026-11-28 14:54:40.000000000 +0300
++++ src116/smali_classes5/com/mycarlauncher/pro/DarbRadio$2.smali	2026-11-29 17:12:01.778160375 +0300
+@@ -76,7 +76,7 @@
+ .end method
+ 
+ .method public getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;
+-    .locals 4
++    .locals 5
+ 
+     .line 40
+     iget-object p2, p0, Lcom/mycarlauncher/pro/DarbRadio$2;->val$stations:Lorg/json/JSONArray;
+@@ -92,7 +92,8 @@
+     invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+ 
+     move-result p1
+-
++    invoke-static {p1}, Lcom/mycarlauncher/pro/DarbRadioStyle;->playing(I)Z
++    move-result v4
+     invoke-virtual {p2, p1}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+ 
+     move-result-object p1
+@@ -229,5 +230,7 @@
+ 
+     invoke-virtual {p2, p1, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+ 
++    invoke-static {p2, v4}, Lcom/mycarlauncher/pro/DarbRadioStyle;->card(Landroid/view/View;Z)V
++
+     return-object p2
+ .end method
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes5/com/mycarlauncher/pro/DarbRadio$3.smali src116/smali_classes5/com/mycarlauncher/pro/DarbRadio$3.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes5/com/mycarlauncher/pro/DarbRadio$3.smali	2026-11-28 14:54:40.000000000 +0300
++++ src116/smali_classes5/com/mycarlauncher/pro/DarbRadio$3.smali	2026-11-29 17:12:01.778160375 +0300
+@@ -53,11 +53,13 @@
+ 
+     move-result v0
+ 
++    
+     if-nez v0, :cond_0
+-
++    const/4 v0, 0x0
++    invoke-static {v0}, Lcom/mycarlauncher/pro/DarbRadioStyle;->bind(Landroid/widget/BaseAdapter;)V
+     return-void
+-
+     :cond_0
++    invoke-static {}, Lcom/mycarlauncher/pro/DarbRadioStyle;->tick()V
+     invoke-static {}, Lcom/mycarlauncher/pro/DarbRadio;->current()Lorg/json/JSONObject;
+ 
+     move-result-object v0
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes5/com/mycarlauncher/pro/DarbRadio.smali src116/smali_classes5/com/mycarlauncher/pro/DarbRadio.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes5/com/mycarlauncher/pro/DarbRadio.smali	2026-11-28 14:54:40.000000000 +0300
++++ src116/smali_classes5/com/mycarlauncher/pro/DarbRadio.smali	2026-11-29 17:12:01.778160375 +0300
+@@ -146,6 +146,8 @@
+ 
+     invoke-virtual {v0, p0}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+ 
++    invoke-static {v0}, Lcom/mycarlauncher/pro/DarbRadioStyle;->secondary(Landroid/widget/Button;)V
++
+     return-object v0
+ .end method
+ 
+@@ -1046,10 +1048,9 @@
+ .end method
+ 
+ .method static synthetic lambda$9(Ljava/util/ArrayList;Landroid/widget/AdapterView;Landroid/view/View;IJ)V
+-    .locals 0
++    .locals 1
+ 
+-    .line 40
+-    sget-object p1, Lcom/mycarlauncher/pro/DarbRadio;->radio:Ljava/lang/Object;
++    sget-object v0, Lcom/mycarlauncher/pro/DarbRadio;->radio:Ljava/lang/Object;
+ 
+     invoke-virtual {p0, p3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+ 
+@@ -1061,7 +1062,15 @@
+ 
+     move-result p0
+ 
+-    invoke-static {p1, p0}, Lcom/mycarlauncher/pro/DarbRadio;->play(Ljava/lang/Object;I)V
++    invoke-static {v0, p0}, Lcom/mycarlauncher/pro/DarbRadio;->play(Ljava/lang/Object;I)V
++
++    invoke-virtual {p1}, Landroid/widget/AdapterView;->getAdapter()Landroid/widget/Adapter;
++
++    move-result-object p0
++
++    check-cast p0, Landroid/widget/BaseAdapter;
++
++    invoke-virtual {p0}, Landroid/widget/BaseAdapter;->notifyDataSetChanged()V
+ 
+     return-void
+ .end method
+@@ -1739,6 +1748,8 @@
+ 
+     invoke-virtual {v0, v1}, Landroid/app/Dialog;->requestWindowFeature(I)Z
+ 
++    invoke-static {v0}, Lcom/mycarlauncher/pro/DarbRadioStyle;->clear(Landroid/app/Dialog;)V
++
+     new-instance v2, Landroid/widget/LinearLayout;
+ 
+     invoke-direct {v2, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+@@ -1769,7 +1780,7 @@
+ 
+     const v4, -0xf2e9da
+ 
+-    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
++    invoke-static {v2}, Lcom/mycarlauncher/pro/DarbRadioStyle;->panel(Landroid/view/View;)V
+ 
+     invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->setLayoutDirection(I)V
+ 
+@@ -1783,7 +1794,7 @@
+ 
+     invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+ 
+-    const/16 v1, 0x13
++    const/16 v1, 0x1c
+ 
+     const-string v4, ""
+ 
+@@ -1791,18 +1802,23 @@
+ 
+     move-result-object v1
+ 
+-    invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++    invoke-static {p0}, Lcom/mycarlauncher/pro/DarbRadioStyle;->nowCard(Landroid/content/Context;)Landroid/widget/LinearLayout;
++    move-result-object v6
++    invoke-virtual {v6, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+ 
+     invoke-static {p0, v4, v3}, Lcom/mycarlauncher/pro/DarbRadio;->text(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/TextView;
+ 
+     move-result-object v4
+ 
+-    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++    invoke-virtual {v6, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++    invoke-virtual {v2, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+ 
+     .line 38
+     new-instance v5, Landroid/widget/LinearLayout;
+ 
+     invoke-direct {v5, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++    const/16 v9, 0x11
++    invoke-virtual {v5, v9}, Landroid/widget/LinearLayout;->setGravity(I)V
+ 
+     new-instance v6, Lcom/mycarlauncher/pro/DarbRadio$$ExternalSyntheticLambda1;
+ 
+@@ -1813,21 +1829,16 @@
+     invoke-static {p0, v7, v6}, Lcom/mycarlauncher/pro/DarbRadio;->button(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/Button;
+ 
+     move-result-object v6
++    const-string v9, "\u23ee\ufe0e"
++    const/4 v12, 0x0
++    invoke-static {v6, v9, v12}, Lcom/mycarlauncher/pro/DarbRadioStyle;->circle(Landroid/widget/Button;Ljava/lang/String;Z)V
+ 
+-    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+-
+-    const/16 v8, 0x34
+-
+-    invoke-static {p0, v8}, Lcom/mycarlauncher/pro/DarbRadio;->dp(Landroid/content/Context;I)I
+-
+-    move-result v9
+-
++    const/16 v9, 56
++    invoke-static {p0, v9}, Lcom/mycarlauncher/pro/DarbRadioStyle;->lp(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
++    move-result-object v7
+     const/4 v10, 0x0
+-
+     const/high16 v11, 0x3f800000    # 1.0f
+ 
+-    invoke-direct {v7, v10, v9, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+-
+     invoke-virtual {v5, v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+ 
+     new-instance v6, Lcom/mycarlauncher/pro/DarbRadio$$ExternalSyntheticLambda2;
+@@ -1840,15 +1851,13 @@
+ 
+     move-result-object v6
+ 
+-    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+-
+-    invoke-static {p0, v8}, Lcom/mycarlauncher/pro/DarbRadio;->dp(Landroid/content/Context;I)I
+-
+-    move-result v9
+-
+-    const/high16 v12, 0x40000000    # 2.0f
++    const-string v9, "\u25b6\ufe0e"
++    const/4 v12, 0x1
++    invoke-static {v6, v9, v12}, Lcom/mycarlauncher/pro/DarbRadioStyle;->circle(Landroid/widget/Button;Ljava/lang/String;Z)V
+ 
+-    invoke-direct {v7, v10, v9, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
++    const/16 v9, 76
++    invoke-static {p0, v9}, Lcom/mycarlauncher/pro/DarbRadioStyle;->lp(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
++    move-result-object v7
+ 
+     invoke-virtual {v5, v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+ 
+@@ -1861,14 +1870,13 @@
+     invoke-static {p0, v7, v6}, Lcom/mycarlauncher/pro/DarbRadio;->button(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/Button;
+ 
+     move-result-object v6
++    const-string v9, "\u25a0\ufe0e"
++    const/4 v12, 0x0
++    invoke-static {v6, v9, v12}, Lcom/mycarlauncher/pro/DarbRadioStyle;->circle(Landroid/widget/Button;Ljava/lang/String;Z)V
+ 
+-    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+-
+-    invoke-static {p0, v8}, Lcom/mycarlauncher/pro/DarbRadio;->dp(Landroid/content/Context;I)I
+-
+-    move-result v9
+-
+-    invoke-direct {v7, v10, v9, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
++    const/16 v9, 56
++    invoke-static {p0, v9}, Lcom/mycarlauncher/pro/DarbRadioStyle;->lp(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
++    move-result-object v7
+ 
+     invoke-virtual {v5, v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+ 
+@@ -1881,14 +1889,13 @@
+     invoke-static {p0, v7, v6}, Lcom/mycarlauncher/pro/DarbRadio;->button(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/Button;
+ 
+     move-result-object v6
++    const-string v9, "\u23ed\ufe0e"
++    const/4 v12, 0x0
++    invoke-static {v6, v9, v12}, Lcom/mycarlauncher/pro/DarbRadioStyle;->circle(Landroid/widget/Button;Ljava/lang/String;Z)V
+ 
+-    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+-
+-    invoke-static {p0, v8}, Lcom/mycarlauncher/pro/DarbRadio;->dp(Landroid/content/Context;I)I
+-
+-    move-result v8
+-
+-    invoke-direct {v7, v10, v8, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
++    const/16 v9, 56
++    invoke-static {p0, v9}, Lcom/mycarlauncher/pro/DarbRadioStyle;->lp(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
++    move-result-object v7
+ 
+     invoke-virtual {v5, v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+ 
+@@ -1952,6 +1959,7 @@
+     invoke-direct {v8, v5}, Lcom/mycarlauncher/pro/DarbRadio$1;-><init>(Landroid/media/AudioManager;)V
+ 
+     invoke-virtual {v7, v8}, Landroid/widget/SeekBar;->setOnSeekBarChangeListener(Landroid/widget/SeekBar$OnSeekBarChangeListener;)V
++    invoke-static {v7}, Lcom/mycarlauncher/pro/DarbRadioStyle;->slider(Landroid/widget/SeekBar;)V
+ 
+     invoke-virtual {v2, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+ 
+@@ -1984,27 +1992,39 @@
+ 
+     if-lt v7, v8, :cond_0
+ 
+-    new-instance v7, Landroid/widget/ListView;
++    new-instance v7, Landroid/widget/GridView;
++
++    invoke-direct {v7, p0}, Landroid/widget/GridView;-><init>(Landroid/content/Context;)V
+ 
+-    invoke-direct {v7, p0}, Landroid/widget/ListView;-><init>(Landroid/content/Context;)V
++    const/4 v8, 0x2
++
++    invoke-virtual {v7, v8}, Landroid/widget/GridView;->setNumColumns(I)V
++
++    const/16 v8, 0xc
++
++    invoke-virtual {v7, v8}, Landroid/widget/GridView;->setHorizontalSpacing(I)V
++
++    invoke-virtual {v7, v8}, Landroid/widget/GridView;->setVerticalSpacing(I)V
+ 
+     new-instance v8, Lcom/mycarlauncher/pro/DarbRadio$2;
+ 
+     invoke-direct {v8, v5, v6, p0}, Lcom/mycarlauncher/pro/DarbRadio$2;-><init>(Lorg/json/JSONArray;Ljava/util/ArrayList;Landroid/app/Activity;)V
+ 
+-    invoke-virtual {v7, v8}, Landroid/widget/ListView;->setAdapter(Landroid/widget/ListAdapter;)V
++    invoke-virtual {v7, v8}, Landroid/widget/GridView;->setAdapter(Landroid/widget/ListAdapter;)V
++
++    invoke-static {v8}, Lcom/mycarlauncher/pro/DarbRadioStyle;->bind(Landroid/widget/BaseAdapter;)V
+ 
+     new-instance v5, Lcom/mycarlauncher/pro/DarbRadio$$ExternalSyntheticLambda5;
+ 
+     invoke-direct {v5, v6}, Lcom/mycarlauncher/pro/DarbRadio$$ExternalSyntheticLambda5;-><init>(Ljava/util/ArrayList;)V
+ 
+-    invoke-virtual {v7, v5}, Landroid/widget/ListView;->setOnItemClickListener(Landroid/widget/AdapterView$OnItemClickListener;)V
++    invoke-virtual {v7, v5}, Landroid/widget/GridView;->setOnItemClickListener(Landroid/widget/AdapterView$OnItemClickListener;)V
+ 
+     new-instance v5, Lcom/mycarlauncher/pro/DarbRadio$$ExternalSyntheticLambda6;
+ 
+     invoke-direct {v5, p0, v6, v0}, Lcom/mycarlauncher/pro/DarbRadio$$ExternalSyntheticLambda6;-><init>(Landroid/app/Activity;Ljava/util/ArrayList;Landroid/app/Dialog;)V
+ 
+-    invoke-virtual {v7, v5}, Landroid/widget/ListView;->setOnItemLongClickListener(Landroid/widget/AdapterView$OnItemLongClickListener;)V
++    invoke-virtual {v7, v5}, Landroid/widget/GridView;->setOnItemLongClickListener(Landroid/widget/AdapterView$OnItemLongClickListener;)V
+ 
+     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+ 
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes6/com/mycarlauncher/pro/DarbAlertStyle.smali src116/smali_classes6/com/mycarlauncher/pro/DarbAlertStyle.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes6/com/mycarlauncher/pro/DarbAlertStyle.smali	2026-11-28 14:54:42.000000000 +0300
++++ src116/smali_classes6/com/mycarlauncher/pro/DarbAlertStyle.smali	2026-11-29 17:22:33.314549006 +0300
+@@ -241,7 +241,7 @@
+ 
+     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
+ 
+-    const/16 v3, 0x4e
++    const/16 v3, 0x58
+ 
+     invoke-static {p0, v3}, Lcom/mycarlauncher/pro/DarbAlertStyle;->dp(Landroid/app/Activity;I)I
+ 
+@@ -570,7 +570,7 @@
+ 
+     invoke-virtual {v6, v7}, Landroid/widget/Switch;->setText(Ljava/lang/CharSequence;)V
+ 
+-    const/high16 v7, 0x41880000    # 17.0f
++    const/high16 v7, 0x41980000    # 19.0f
+ 
+     invoke-virtual {v6, v7}, Landroid/widget/Switch;->setTextSize(F)V
+ 
+@@ -580,7 +580,7 @@
+ 
+     invoke-virtual {v6, v7}, Landroid/widget/Switch;->setTextColor(I)V
+ 
+-    const/16 v7, 0x30
++    const/16 v7, 0x38
+ 
+     invoke-static {v0, v7}, Lcom/mycarlauncher/pro/DarbAlertStyle;->dp(Landroid/app/Activity;I)I
+ 
+@@ -707,7 +707,7 @@
+ 
+     move-result-object v4
+ 
+-    const/16 v6, 0xc
++    const/16 v6, 0xe
+ 
+     invoke-static {v0, v4, v6, v5}, Lcom/mycarlauncher/pro/DarbAlertStyle;->text(Landroid/app/Activity;Ljava/lang/String;IZ)Landroid/widget/TextView;
+ 
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes6/com/mycarlauncher/pro/DarbHubActivity.smali src116/smali_classes6/com/mycarlauncher/pro/DarbHubActivity.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes6/com/mycarlauncher/pro/DarbHubActivity.smali	2026-11-28 14:54:42.000000000 +0300
++++ src116/smali_classes6/com/mycarlauncher/pro/DarbHubActivity.smali	2026-11-29 17:20:20.505234690 +0300
+@@ -837,7 +837,7 @@
+ 
+     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+ 
+-    const-string v3, "window.\u062f\u0631\u0628State&&\u062f\u0631\u0628State("
++    const-string v3, "window.DarbState&&DarbState("
+ 
+     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes6/com/mycarlauncher/pro/DarbOfflineActivity$2.smali src116/smali_classes6/com/mycarlauncher/pro/DarbOfflineActivity$2.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes6/com/mycarlauncher/pro/DarbOfflineActivity$2.smali	2026-11-28 14:54:42.000000000 +0300
++++ src116/smali_classes6/com/mycarlauncher/pro/DarbOfflineActivity$2.smali	2026-11-29 17:20:40.941436350 +0300
+@@ -79,7 +79,7 @@
+ 
+     iget-object v0, v0, Lcom/mycarlauncher/pro/DarbOfflineActivity;->web:Landroid/webkit/WebView;
+ 
+-    const-string v1, "window.\u062f\u0631\u0628PositionUnknown&&\u062f\u0631\u0628PositionUnknown()"
++    const-string v1, "window.DarbPositionUnknown&&DarbPositionUnknown()"
+ 
+     const/4 v2, 0x0
+ 
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes6/com/mycarlauncher/pro/DarbOfflineActivity.smali src116/smali_classes6/com/mycarlauncher/pro/DarbOfflineActivity.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes6/com/mycarlauncher/pro/DarbOfflineActivity.smali	2026-11-28 14:54:42.000000000 +0300
++++ src116/smali_classes6/com/mycarlauncher/pro/DarbOfflineActivity.smali	2026-11-29 17:20:40.941436350 +0300
+@@ -481,7 +481,7 @@
+ 
+     move-result-object p1
+ 
+-    const-string v2, "window.\u062f\u0631\u0628Position&&\u062f\u0631\u0628Position(%.8f,%.8f,%.1f)"
++    const-string v2, "window.DarbPosition&&DarbPosition(%.8f,%.8f,%.1f)"
+ 
+     invoke-static {v1, v2, p1}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+ 
+@@ -730,7 +730,7 @@
+ 
+     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+ 
+-    const-string v4, "window.\u062f\u0631\u0628Route&&\u062f\u0631\u0628Route("
++    const-string v4, "window.DarbRoute&&DarbRoute("
+ 
+     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes6/com/mycarlauncher/pro/DarbUpdate.smali src116/smali_classes6/com/mycarlauncher/pro/DarbUpdate.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes6/com/mycarlauncher/pro/DarbUpdate.smali	2026-11-28 14:54:42.000000000 +0300
++++ src116/smali_classes6/com/mycarlauncher/pro/DarbUpdate.smali	2026-11-29 17:19:51.712950059 +0300
+@@ -12,7 +12,7 @@
+ 
+ 
+ # static fields
+-.field static final MANIFEST_URL:Ljava/lang/String; = "https://darb-offers.web.app/updates/stable/latest.json"
++.field static final MANIFEST_URL:Ljava/lang/String; = "https://raw.githubusercontent.com/molhimmadia-glitch/DARB-3.0/main/updates/latest.json"
+ 
+ .field static final UI:Landroid/os/Handler;
+ 
+@@ -189,9 +189,7 @@
+ .method public static check(Landroid/app/Activity;)V
+     .locals 4
+ 
+-    invoke-static {p0}, Lcom/mycarlauncher/pro/DarbSystemSettings;->explainTestUpdate(Landroid/app/Activity;)Z
+-
+-    move-result v0
++    const/4 v0, 0x0
+ 
+     if-eqz v0, :cond_0
+ 
+@@ -206,7 +204,7 @@
+     return-void
+ 
+     :cond_1
+-    const-string v0, "https://darb-offers.web.app/updates/stable/latest.json"
++    const-string v0, "https://raw.githubusercontent.com/molhimmadia-glitch/DARB-3.0/main/updates/latest.json"
+ 
+     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+ 
+@@ -416,7 +414,7 @@
+ 
+     if-eqz v4, :cond_0
+ 
+-    const-string v4, "darb-offers.web.app"
++    const-string v4, "raw.githubusercontent.com"
+ 
+     invoke-virtual {v1}, Ljava/net/URL;->getHost()Ljava/lang/String;
+ 
+@@ -1294,7 +1292,7 @@
+ 
+     new-instance v3, Ljava/lang/String;
+ 
+-    const-string v4, "https://darb-offers.web.app/updates/stable/latest.json"
++    const-string v4, "https://raw.githubusercontent.com/molhimmadia-glitch/DARB-3.0/main/updates/latest.json"
+ 
+     new-instance v5, Ljava/util/concurrent/atomic/AtomicBoolean;
+ 
+@@ -2046,7 +2044,7 @@
+     .end annotation
+ 
+     .line 14
+-    const-string v0, "com.darb.launcher.experimental"
++    const-string v0, "com.darb.launcher.experimental.v2test"
+ 
+     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+ 
+@@ -2066,7 +2064,7 @@
+ 
+     move-result-object p0
+ 
+-    const-string v0, "02b716c7902c876f989220abe3506cf16f6b5aa82e9d0d564030599f801dced7"
++    const-string v0, "55cb31c7db63fddf470be19b30bfd41877769b8cd65624b04c8c2d08d07993a9"
+ 
+     invoke-static {v0}, Ljava/util/Collections;->singleton(Ljava/lang/Object;)Ljava/util/Set;
+ 
+@@ -2212,7 +2210,7 @@
+ 
+     if-eqz p0, :cond_1
+ 
+-    const-string p2, "com.darb.launcher.experimental"
++    const-string p2, "com.darb.launcher.experimental.v2test"
+ 
+     iget-object v0, p0, Landroid/content/pm/PackageInfo;->packageName:Ljava/lang/String;
+ 
+@@ -2260,7 +2258,7 @@
+ 
+     move-result-object p0
+ 
+-    const-string p1, "02b716c7902c876f989220abe3506cf16f6b5aa82e9d0d564030599f801dced7"
++    const-string p1, "55cb31c7db63fddf470be19b30bfd41877769b8cd65624b04c8c2d08d07993a9"
+ 
+     invoke-static {p1}, Ljava/util/Collections;->singleton(Ljava/lang/Object;)Ljava/util/Set;
+ 
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes6/com/mycarlauncher/pro/DarbUpdateNotice.smali src116/smali_classes6/com/mycarlauncher/pro/DarbUpdateNotice.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes6/com/mycarlauncher/pro/DarbUpdateNotice.smali	2026-11-28 14:54:42.000000000 +0300
++++ src116/smali_classes6/com/mycarlauncher/pro/DarbUpdateNotice.smali	2026-11-29 17:19:51.712950059 +0300
+@@ -276,7 +276,7 @@
+ 
+     new-instance v2, Ljava/lang/String;
+ 
+-    const-string v0, "https://darb-offers.web.app/updates/stable/latest.json"
++    const-string v0, "https://raw.githubusercontent.com/molhimmadia-glitch/DARB-3.0/main/updates/latest.json"
+ 
+     new-instance v3, Ljava/util/concurrent/atomic/AtomicBoolean;
+ 
+diff -ruN -x build -x apktool.yml /tmp/inc/Darb_source_112_features/smali_classes6/com/mycarlauncher/pro/DarbUpdatePolicy.smali src116/smali_classes6/com/mycarlauncher/pro/DarbUpdatePolicy.smali
+--- /tmp/inc/Darb_source_112_features/smali_classes6/com/mycarlauncher/pro/DarbUpdatePolicy.smali	2026-11-28 14:54:42.000000000 +0300
++++ src116/smali_classes6/com/mycarlauncher/pro/DarbUpdatePolicy.smali	2026-11-29 17:19:51.712950059 +0300
+@@ -12,13 +12,13 @@
+ 
+ 
+ # static fields
+-.field static final CERT:Ljava/lang/String; = "02b716c7902c876f989220abe3506cf16f6b5aa82e9d0d564030599f801dced7"
++.field static final CERT:Ljava/lang/String; = "55cb31c7db63fddf470be19b30bfd41877769b8cd65624b04c8c2d08d07993a9"
+ 
+ .field static final MAX:J = 0x17d7840L
+ 
+ .field static final ORIGIN:Ljava/lang/String; = "https://darb-offers.web.app"
+ 
+-.field static final PACKAGE:Ljava/lang/String; = "com.darb.launcher.experimental"
++.field static final PACKAGE:Ljava/lang/String; = "com.darb.launcher.experimental.v2test"
+ 
+ 
+ # direct methods
+@@ -139,7 +139,7 @@
+ 
+     move-result-object p0
+ 
+-    const-string v2, "/github-production-release-asset/1463075691/[A-Za-z0-9-]+"
++    const-string v2, "/github-production-release-asset/1476536247/[A-Za-z0-9-]+"
+ 
+     invoke-virtual {p0, v2}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+ 
+@@ -262,7 +262,7 @@
+ 
+     move-result-object p0
+ 
+-    const-string v2, "/molhimmadia-glitch/darb-releases/releases/download/[A-Za-z0-9_-][A-Za-z0-9._-]{0,79}/[A-Za-z0-9_-][A-Za-z0-9._-]{0,119}\\.apk"
++    const-string v2, "/molhimmadia-glitch/DARB-3\\.0/releases/download/[A-Za-z0-9_-][A-Za-z0-9._-]{0,79}/[A-Za-z0-9_-][A-Za-z0-9._-]{0,119}\\.apk"
+ 
+     invoke-virtual {p0, v2}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+ 
+@@ -418,7 +418,7 @@
+ 
+     move-result-object p0
+ 
+-    const-string v1, "com.darb.launcher.experimental"
++    const-string v1, "com.darb.launcher.experimental.v2test"
+ 
+     invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+@@ -493,7 +493,7 @@
+ 
+     if-eqz p1, :cond_2
+ 
+-    const-string p1, "02b716c7902c876f989220abe3506cf16f6b5aa82e9d0d564030599f801dced7"
++    const-string p1, "55cb31c7db63fddf470be19b30bfd41877769b8cd65624b04c8c2d08d07993a9"
+ 
+     invoke-virtual {p1, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
